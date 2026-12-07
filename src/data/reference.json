@@ -1,0 +1,26 @@
+{
+  "_poznamka": "Klienti, kterým jsme dodali CRM (Twenty i Microsoft Power Apps — rozhodnutí 2026-12-07: na technologii nezáleží, ukazuje, že CRM umíme dodat). Loga převzatá ze starého webu.",
+  "loga": [
+    { "nazev": "Noibit", "soubor": "/reference/noibit.webp", "sirka": 212, "vyska": 86 },
+    { "nazev": "digilive", "soubor": "/reference/digilive.webp", "sirka": 506, "vyska": 160 },
+    { "nazev": "Teplo Chlad", "soubor": "/reference/teplo-chlad.webp", "sirka": 337, "vyska": 80 },
+    { "nazev": "Climtech", "soubor": "/reference/climtech.webp", "sirka": 398, "vyska": 69 },
+    { "nazev": "Mikros Tech", "soubor": "/reference/mikros-tech.webp", "sirka": 245, "vyska": 37 },
+    { "nazev": "COPIA", "soubor": "/reference/copia.webp", "sirka": 276, "vyska": 68 },
+    { "nazev": "PO Služby", "soubor": "/reference/po-sluzby.webp", "sirka": 693, "vyska": 160 },
+    { "nazev": "Megawatt", "soubor": "/reference/megawatt.webp", "sirka": 236, "vyska": 160 },
+    { "nazev": "HKTOP", "soubor": "/reference/hktop.webp", "sirka": 157, "vyska": 69 },
+    { "nazev": "SPH Elektro", "soubor": "/reference/sph-elektro.webp", "sirka": 99, "vyska": 80 },
+    { "nazev": "Klima Style", "soubor": "/reference/klima-style.webp", "sirka": 148, "vyska": 52 },
+    { "nazev": "Paricz", "soubor": "/reference/paricz.webp", "sirka": 384, "vyska": 160 },
+    { "nazev": "Energotherm Praha", "soubor": "/reference/energotherm.webp", "sirka": 388, "vyska": 85 },
+    { "nazev": "MAKPAK", "soubor": "/reference/makpak.webp", "sirka": 369, "vyska": 160 }
+  ],
+  "citaty": [
+    {
+      "text": "Od doby, co jsme začali používat vaši aplikaci, se naše pracovní procesy zásadně zjednodušily. Máme přehled o všech aktivitách a správa obchodu je mnohem snazší. Konečně máme v datech pořádek. Díky CRMku šetříme doslova hodiny denně a zvládneme tak uzavírat více smluv.",
+      "autor": "Vladimír Špaček",
+      "firma": "POFIS, pojišťovací a finanční služby s.r.o."
+    }
+  ]
+}

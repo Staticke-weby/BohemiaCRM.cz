@@ -1,0 +1,40 @@
+# Bohemia CRM
+
+> Český tým (ESHOpino s.r.o., Praha, IČO 03223485), který firmám navrhuje, nasazuje a dlouhodobě spravuje CRM. Hlavní platformou je open-source **Twenty** (AGPL-3.0). **Nejsme tvůrci Twenty ani jeho oficiální zastoupení.** Sesterský web www.twentycrm.cz popisuje Twenty a dvě hotová řešení (Twenty Sales, Twenty Servis).
+
+Každá stránka má i textovou verzi: připojte `.md` místo koncového lomítka (např. https://www.bohemiacrm.cz/cenik.md).
+
+## Služby (Twenty)
+
+- [Implementace Twenty](https://www.bohemiacrm.cz/implementace/): analýza procesů, datový model, fáze a automatizace, role, šablony, školení. Z hotového řešení, nebo na míru. Jádro Twenty neupravujeme.
+- [Přechod na Twenty](https://www.bohemiacrm.cz/migrace-dat/): převod dat z Excelu, jiného CRM i z Bohemia CRM na Microsoft Power Apps.
+- [Napojení a automatizace](https://www.bohemiacrm.cz/napojeni/): ARES, e-mail a kalendář, fakturační program, AI asistenti přes MCP, web, další systémy.
+- [Provoz a podpora](https://www.bohemiacrm.cz/podpora/): vyhrazený server v Německu, zálohy, nové verze, SLA balíčky.
+- [AI v CRM](https://www.bohemiacrm.cz/ai-v-crm/): AI agenti v CRM, kteří pomáhají s rutinou; lidé rozhodují.
+- [Ceník](https://www.bohemiacrm.cz/cenik/): nasazení 34 990 Kč jednorázově, provoz na vyhrazeném serveru 4 990 Kč/měs bez poplatků za uživatele, SLA balíčky Basic–Premium, sazba 2 000 Kč/h. Ceny bez DPH.
+
+## Průvodce CRM (obecně, nezávisle na dodavateli)
+
+- [Průvodce CRM](https://www.bohemiacrm.cz/pruvodce-crm/): rozcestník.
+- [Co je CRM](https://www.bohemiacrm.cz/co-je-crm/)
+- [Jak vybrat CRM](https://www.bohemiacrm.cz/jak-vybrat-crm/)
+- [Kolik stojí CRM](https://www.bohemiacrm.cz/kolik-stoji-crm/)
+- [Zavedení CRM krok za krokem](https://www.bohemiacrm.cz/jak-pracujeme/)
+- [AI v CRM](https://www.bohemiacrm.cz/ai-v-crm/): s čím AI v CRM pomáhá — AI pomáhá, vy rozhodujete.
+- [Agentní CRM](https://www.bohemiacrm.cz/agentni-crm/): CRM jako společná databáze pro lidi i AI agenty; budoucnost CRM bez klikání.
+- [CRM a ChatGPT, Claude, Copilot](https://www.bohemiacrm.cz/crm-a-chatgpt/): napojení AI asistentů na CRM (MCP).
+- [Automatizace CRM](https://www.bohemiacrm.cz/automatizace-crm/): pravidla, kroky s AI a agenti.
+- [Slovník CRM](https://www.bohemiacrm.cz/slovnik-crm/)
+- [Časté otázky](https://www.bohemiacrm.cz/caste-otazky/)
+
+## Firma
+
+- [O nás](https://www.bohemiacrm.cz/o-nas/)
+- [Kontakt](https://www.bohemiacrm.cz/kontakt/): info@bohemiacrm.cz, +420 736 772 499, Po–Pá 8–16 h.
+
+## Pro stávající zákazníky (Microsoft Power Apps)
+
+Bohemia CRM Professional a Bohemia CRM Pojišťovací makléř na Microsoft Power Apps už nenabízíme novým zákazníkům; stávající zákazníky dál podporujeme.
+
+- [Bohemia CRM na Power Apps](https://www.bohemiacrm.cz/microsoft/)
+- [Návody](https://www.bohemiacrm.cz/microsoft/navody/)

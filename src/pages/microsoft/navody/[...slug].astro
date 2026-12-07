@@ -1,0 +1,16 @@
+---
+import Navod from '../../../layouts/Navod.astro';
+import { vsechny } from '../../../lib/navody';
+
+export async function getStaticPaths() {
+  const clanky = await vsechny();
+  return clanky.map((clanek) => ({
+    params: { slug: clanek.id === 'index' ? undefined : clanek.id },
+    props: { clanek },
+  }));
+}
+
+const { clanek } = Astro.props;
+---
+
+<Navod clanek={clanek} />

@@ -1,0 +1,81 @@
+/* ============================================================
+   bohemiacrm.cz — vstup pro Tailwind
+   Vizuální systém: šablona Payday (MIT, licenses/payday-theme-MIT.txt)
+   Tokeny: tokens.css · komponenty: komponenty.css (sdílí je i průvodce)
+   ============================================================ */
+
+@import 'tailwindcss';
+@import './tokens.css';
+@import './komponenty.css' layer(components);
+
+/* Tailwind utility třídy nad stejnými tokeny (bg-wash, text-muted …) */
+@theme inline {
+  --font-sans: var(--bc-font);
+  --color-page: var(--bc-page);
+  --color-wash: var(--bc-wash);
+  --color-card: var(--bc-card);
+  --color-ink: var(--bc-ink);
+  --color-ink-2: var(--bc-ink-2);
+  --color-muted: var(--bc-muted);
+  --color-line: var(--bc-line);
+  --color-line-strong: var(--bc-line-strong);
+  --color-accent: var(--bc-accent);
+  --color-accent-soft: var(--bc-accent-soft);
+  --color-night: var(--bc-night);
+  --color-night-ink: var(--bc-night-ink);
+  --color-night-muted: var(--bc-night-muted);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: calc(var(--bc-header-h) + 1.5rem);
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+    /* pojistka proti posouvání stránky do strany; clip na rozdíl od hidden nerozbije position: sticky */
+    overflow-x: clip;
+  }
+  /* Plné pruhy sekcí počítají šířku z <main> (jednotka cqw), ne z okna (vw) — vw zahrnuje
+     posuvník, takže na Windows byl obsah šedých sekcí o půl posuvníku (~8 px) posunutý doleva. */
+  main { container-type: inline-size; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    background: var(--bc-page);
+    color: var(--bc-ink);
+    font-family: var(--bc-font);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'cv11';
+  }
+  /* Čeština má dlouhá složená slova — bez tohohle přeteče nadpis na mobilu. */
+  h1, h2, h3, h4 {
+    font-weight: 400;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--bc-accent-soft); color: var(--bc-ink); }
+  :focus-visible {
+    outline: 2px solid var(--bc-accent);
+    outline-offset: 3px;
+    border-radius: 0.375rem;
+  }
+  .soumrak :focus-visible, .sekce--tmave :focus-visible { outline-color: #fff; }
+  [hidden] { display: none !important; }
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  border-radius: 999px;
+  background: var(--bc-ink);
+  color: var(--bc-page);
+  padding: 0.7rem 1.2rem;
+  font-weight: 500;
+}
+.skip-link:focus { top: 1rem; }

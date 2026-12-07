@@ -1,0 +1,122 @@
+---
+/**
+ * Patička. Odstavec o Twenty Inc. a ochranných známkách odstraněn (rozhodnutí 2026-12-07) —
+ * upozornění „nejsme oficiální zastoupení Twenty" je na /o-nas/.
+ * Sekce pro stávající zákazníky Bohemia CRM na Microsoft Power Apps má vlastní sloupec.
+ */
+import { KONTAKT, mailtoOdkaz, telOdkaz } from '../lib/site.mjs';
+
+const sloupce = [
+  {
+    nadpis: 'Služby',
+    odkazy: [
+      ['https://www.twentycrm.cz/pro-obchodni-tymy/', 'Twenty Sales'],
+      ['https://www.twentycrm.cz/pro-servisni-firmy/', 'Twenty Servis'],
+      ['/implementace/', 'Implementace CRM'],
+      ['/ai-v-crm/', 'AI v CRM'],
+      ['/migrace-dat/', 'Převod dat'],
+      ['/napojeni/', 'Napojení a automatizace'],
+      ['/podpora/', 'Správa a podpora'],
+    ],
+  },
+  {
+    nadpis: 'Průvodce CRM',
+    odkazy: [
+      ['/co-je-crm/', 'Co je CRM'],
+      ['/jak-vybrat-crm/', 'Jak vybrat CRM'],
+      ['/kolik-stoji-crm/', 'Kolik stojí CRM'],
+      ['/jak-pracujeme/', 'Zavedení CRM'],
+      ['/agentni-crm/', 'Agentní CRM'],
+      ['/automatizace-crm/', 'Automatizace CRM'],
+      ['/crm-a-chatgpt/', 'CRM a ChatGPT, Claude'],
+      ['/slovnik-crm/', 'Slovník CRM'],
+      ['/caste-otazky/', 'Časté otázky'],
+    ],
+  },
+  {
+    nadpis: 'Spolupráce',
+    odkazy: [
+      ['/cenik/', 'Ceník'],
+      ['/o-nas/', 'O nás'],
+      ['/kontakt/', 'Kontakt'],
+      ['/zasady-zpracovani-osobnich-udaju/', 'Zpracování osobních údajů'],
+    ],
+  },
+  {
+    nadpis: 'Microsoft Power Apps',
+    popis: 'Pro stávající zákazníky Bohemia CRM',
+    odkazy: [
+      ['/microsoft/', 'Bohemia CRM na Power Apps'],
+      ['/microsoft/navody/', 'Návody'],
+      ['/kontakt/', 'Podpora'],
+    ],
+  },
+];
+const externi = (href: string) => href.startsWith('http');
+---
+
+<footer class="paticka">
+  <div class="kontejner">
+    <div class="paticka__mrizka">
+      <div class="paticka__znacka">
+        <img src="/brand/logo-svetle.png" alt="Bohemia CRM" width="1197" height="266" />
+        <p>
+          Bohemia CRM je český tým, který firmám nasazuje a spravuje CRM. Dnes stavíme na open-source Twenty — od analýzy
+          procesů přes převod dat až po dlouhodobý provoz.
+        </p>
+        <p class="paticka__kontakt">
+          <a href={telOdkaz()} class="tnum">{KONTAKT.telefonZobrazeni}</a>
+          <a href={mailtoOdkaz('generic')}>{KONTAKT.email}</a>
+        </p>
+      </div>
+      {
+        sloupce.map((s) => (
+          <div>
+            <p class="paticka__nadpis">{s.nadpis}</p>
+            {s.popis && <p class="paticka__popis">{s.popis}</p>}
+            <ul>
+              {s.odkazy.map(([href, text]) => (
+                <li>
+                  <a href={href} {...(externi(href) ? { rel: 'noopener', target: '_blank' } : {})}>{text}{externi(href) && <span aria-hidden="true"> ↗</span>}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="paticka__pravni">
+      <p>
+        <strong>ESHOpino s.r.o.</strong> · IČO 03223485 · DIČ CZ03223485 · Roháčova 145/14, 130 00 Praha 3
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  /* Patička ve stylu Payday (on-night) */
+  .paticka { background: var(--bc-night); color: var(--bc-night-muted); padding: 4.5rem 0 6.5rem; font-size: 0.9rem; }
+  @media (min-width: 1024px) {
+    .paticka { padding-bottom: 3rem; }
+  }
+  .paticka a { color: var(--bc-night-muted); text-decoration: none; transition: color 0.2s; }
+  .paticka a:hover { color: var(--bc-night-ink); }
+  .paticka__mrizka { display: grid; gap: 2.5rem; }
+  @media (min-width: 768px) {
+    .paticka__mrizka { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1100px) {
+    .paticka__mrizka { grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; }
+  }
+  .paticka__znacka img { height: 1.6rem; width: auto; margin-bottom: 1.5rem; }
+  .paticka__popis { margin: -0.6rem 0 1rem; font-size: 0.8rem; opacity: 0.75; }
+  .paticka__znacka p { margin: 0 0 1rem; max-width: 22rem; line-height: 1.6; }
+  .paticka__kontakt { display: flex; flex-direction: column; gap: 0.35rem; }
+  .paticka__kontakt a { color: var(--bc-night-ink); }
+  .paticka__nadpis { color: var(--bc-night-ink); font-weight: 500; margin: 0 0 1rem; }
+  .paticka ul { display: grid; gap: 0.55rem; }
+  .paticka__pravni { border-top: 1px solid rgb(255 255 255 / 0.12); margin-top: 3.5rem; padding-top: 2rem; display: grid; gap: 0.9rem; line-height: 1.6; }
+  .paticka__pravni p { margin: 0; }
+  .paticka__pravni strong { color: var(--bc-night-ink); font-weight: 600; }
+</style>

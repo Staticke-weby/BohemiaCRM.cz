@@ -1,0 +1,34 @@
+{
+    "generic": {
+        "subject": "Konzultace CRM — Bohemia CRM",
+        "body": "Dobrý den,\n\nmám zájem o CRM pro naši firmu.\n\nKrátce o nás:\n- Obor:\n- Velikost týmu:\n- Současné řešení:\n\nS pozdravem,"
+    },
+    "implementace": {
+        "subject": "Implementace Twenty CRM",
+        "body": "Dobrý den,\n\nzajímá nás nasazení Twenty CRM.\n\n- Obor a čím se firma živí:\n- Kdo bude v CRM pracovat (obchod / servis / backoffice / vedení):\n- Současné řešení (Excel / jiný CRM / …):\n- Co nás dnes nejvíc zdržuje:\n\nS pozdravem,"
+    },
+    "migrace": {
+        "subject": "Přechod na Twenty CRM",
+        "body": "Dobrý den,\n\nzvažujeme přechod na Twenty CRM.\n\n- Odkud data převádíme (Excel / jiný CRM / Bohemia CRM na Power Apps / …):\n- Přibližný objem (firmy, kontakty, obchody, dokumenty):\n- Do kdy bychom chtěli přejít:\n\nS pozdravem,"
+    },
+    "napojeni": {
+        "subject": "Napojení Twenty CRM na další systémy",
+        "body": "Dobrý den,\n\nchtěli bychom CRM propojit s dalšími systémy.\n\n- Které systémy (fakturace / e-shop / sklad / web / AI asistent / …):\n- Co má mezi nimi přetékat:\n- Používáme už Twenty (ano/ne):\n\nS pozdravem,"
+    },
+    "podpora": {
+        "subject": "Podpora CRM",
+        "body": "Dobrý den,\n\npotřebuji pomoc s naším CRM.\n\n- Firma:\n- Systém (Twenty / Bohemia CRM na Power Apps):\n- Co se děje / co potřebujeme:\n\nS pozdravem,"
+    },
+    "sla": {
+        "subject": "SLA balíček",
+        "body": "Dobrý den,\n\nmáme zájem o předplacený SLA balíček.\n\n- Firma:\n- Balíček (Basic / Standard / Professional / Premium):\n- Na co ho chceme hlavně čerpat:\n\nS pozdravem,"
+    },
+    "cena": {
+        "subject": "Cenová nabídka Twenty CRM",
+        "body": "Dobrý den,\n\nchtěli bychom orientační cenovou nabídku pro:\n\n- Obor:\n- Kolik lidí bude v CRM pracovat:\n- Odkud převádíme data:\n- Napojení na další systémy:\n\nS pozdravem,"
+    },
+    "power-apps": {
+        "subject": "Bohemia CRM na Power Apps",
+        "body": "Dobrý den,\n\nmáme dotaz k Bohemia CRM na Microsoft Power Apps.\n\n- Firma:\n- Varianta (Professional / Pojišťovací makléř):\n- Dotaz:\n\nS pozdravem,"
+    }
+}

@@ -1,0 +1,65 @@
+/* Design tokeny — jediné místo s barvami, písmem a rozměry.
+   Vizuální systém převzatý ze šablony Payday (MIT, licenses/payday-theme-MIT.txt),
+   Barvy Bohemia CRM: tmavá navy z původního webu (#02021e) + petrolejová z loga (#0097b2).
+   Písmo Inter. */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/Inter-roman.var.woff2') format('woff2');
+}
+
+:root {
+  --bc-font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* plochy */
+  --bc-page: #ffffff;
+  --bc-wash: #f3f6f8;
+  --bc-card: #e8eef2;
+  /* text */
+  --bc-ink: #0b1226;
+  --bc-ink-2: #2a3347;
+  --bc-muted: #5a6478;
+  /* linky */
+  --bc-line: #e1e7ec;
+  --bc-line-strong: #c9d3dc;
+  /* akcent značky */
+  /* petrolejová z loga; #0097b2 je na tlačítka s bílým textem málo kontrastní (3,6:1),
+     proto plochy tlačítek a text odkazů tmavší #007a91 (5,1:1, AA), logo zůstává #0097b2 */
+  --bc-brand: #0097b2;
+  --bc-accent: #007a91;
+  --bc-accent-hover: #006578;
+  --bc-accent-light: #9fd6e2;
+  --bc-accent-soft: #e2f3f6;
+  /* stavy */
+  --bc-success: #23874d;
+  --bc-success-soft: #e2f3e8;
+  --bc-warning: #a96a00;
+  --bc-info: #0e7490;
+  /* tmavé plochy (patička, tmavé sekce) */
+  --bc-night: #02021e;
+  --bc-night-2: #0a1a45;
+  --bc-night-ink: #f4f7fa;
+  --bc-night-muted: #b4c3d6;
+
+  /* rozměry */
+  --bc-header-h: 4.25rem;
+  --bc-gutter: clamp(1rem, 0.4rem + 2.6vw, 2.5rem);
+  --bc-measure: 72rem;
+  --bc-text-col: 44rem;
+  --bc-radius: 1.25rem;
+
+  /* typografie — velké nadpisy lehkým řezem s těsným prokladem (Payday) */
+  --bc-display-xl: clamp(2.6rem, 1.4rem + 4.4vw, 4.75rem);
+  --bc-display-lg: clamp(2.2rem, 1.5rem + 2.4vw, 3.5rem);
+  --bc-display-md: clamp(1.85rem, 1.45rem + 1.4vw, 2.6rem);
+  --bc-title: clamp(1.15rem, 1.07rem + 0.3vw, 1.3rem);
+  --bc-lead: clamp(1.05rem, 1rem + 0.25vw, 1.2rem);
+
+  --bc-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* filmové zrno přes gradienty (Payday) */
+  --bc-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-.7'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}

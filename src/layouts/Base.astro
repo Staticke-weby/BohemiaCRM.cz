@@ -1,0 +1,141 @@
+---
+/**
+ * Základní layout všech marketingových stránek: <head> (SEO, OG, JSON-LD), hlavička, patička,
+ * mobilní lišta s kontaktem. Staging build (NOINDEX=1) dá noindex všude a vypne Umami.
+ */
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { KONTAKT, mailtoOdkaz, telOdkaz } from '../lib/site.mjs';
+
+interface Props {
+  title: string;
+  description: string;
+  pageId?: string;
+  mailto?: string;
+  noindex?: boolean;
+  /** Stránka začíná tmavým hero → hlavička je nad ním průhledná (Payday „overlay"). */
+  overlay?: boolean;
+}
+
+const { title, description, pageId, mailto = 'generic', noindex = false, overlay = false } = Astro.props;
+const globalNoindex = import.meta.env.NOINDEX === '1' || process.env.NOINDEX === '1';
+const robots = noindex || globalNoindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// Textová verze stránky pro AI asistenty (scripts/markdown-verze.mjs): /cenik/ → /cenik.md
+const markdownUrl = Astro.url.pathname === '/' ? '/index.md' : Astro.url.pathname.replace(/\/$/, '') + '.md';
+// ?v= při každé změně obrázku — sociální sítě si náhled pamatují podle adresy.
+const ogImage = new URL('/og-image.jpg?v=2026-12-07b', Astro.site).href;
+const produkce = import.meta.env.PROD && !globalNoindex;
+// Umami (bez cookies), web bohemiacrm.cz; jen v produkčním buildu.
+const UMAMI_ID = '85c46a3c-80e2-4829-9720-53e978da6b15';
+
+const organizace = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Bohemia CRM',
+  legalName: 'ESHOpino s.r.o.',
+  url: 'https://www.bohemiacrm.cz',
+  logo: 'https://www.bohemiacrm.cz/brand/logo.png',
+  description:
+    'Český tým, který firmám nasazuje a spravuje CRM na open-source Twenty — analýza procesů, převod dat, napojení a dlouhodobý provoz.',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Roháčova 145/14',
+    addressLocality: 'Praha 3',
+    postalCode: '130 00',
+    addressCountry: 'CZ',
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: KONTAKT.telefon,
+    email: KONTAKT.email,
+    contactType: 'sales',
+    areaServed: 'CZ',
+    availableLanguage: ['cs'],
+  },
+  taxID: 'CZ03223485',
+  vatID: 'CZ03223485',
+};
+---
+
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#02021e" />
+    <meta name="color-scheme" content="light" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={robots} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bohemia CRM — CRM, ve kterém AI pomáhá. Vy rozhodujete." />
+    <meta property="og:site_name" content="Bohemia CRM" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" type="image/png" href="/brand/favicon.png" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {!noindex && <link rel="alternate" type="text/markdown" href={markdownUrl} />}
+    <link rel="preload" href="/fonts/Inter-roman.var.woff2" as="font" type="font/woff2" crossorigin />
+
+    {
+      produkce && UMAMI_ID && (
+        <script is:inline defer src="https://navstevnost.pikapod.net/script.js" data-website-id={UMAMI_ID} />
+      )
+    }
+    {produkce && <script type="application/ld+json" set:html={JSON.stringify(organizace)} />}
+    <slot name="head" />
+    <script is:inline>
+      // Prvky s třídou .reveal se jednou vynoří, když dojedou do zorného pole (Payday).
+      (() => {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+        document.documentElement.classList.add('muze-vynorit');
+        addEventListener('DOMContentLoaded', () => {
+          const o = new IntersectionObserver(
+            (zaznamy) =>
+              zaznamy.forEach((z) => {
+                if (!z.isIntersecting) return;
+                z.target.classList.add('je-videt');
+                o.unobserve(z.target);
+              }),
+            { rootMargin: '0px 0px -8% 0px' },
+          );
+          document.querySelectorAll('.reveal').forEach((el) => o.observe(el));
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <a href="#obsah" class="skip-link">Přeskočit na obsah</a>
+    <Header overlay={overlay} />
+    <main id="obsah" class:list={[!overlay && "pt-(--bc-header-h)"]}>
+      <slot />
+    </main>
+    <Footer />
+
+    {
+      pageId !== 'kontakt' && (
+        <div class="sticky-cta">
+          <a href={telOdkaz()} class="btn btn-primary">Zavolat</a>
+          <a href={mailtoOdkaz(mailto)} class="btn btn-secondary">Napsat</a>
+        </div>
+      )
+    }
+  </body>
+</html>

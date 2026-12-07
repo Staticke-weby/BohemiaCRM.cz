@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Stránka nenalezena | Bohemia CRM" description="Hledaná stránka neexistuje." noindex overlay>
+  <section class="hero hero--velke soumrak zrno">
+    <div class="kontejner">
+      <div class="hero__vnitrek">
+        <p class="stitek">Chyba 404</p>
+        <h1>Stránka nenalezena</h1>
+        <p class="hero__perex">
+          Hledaná stránka neexistuje. Web jsme v prosinci 2026 přestavěli — pokud hledáte návody k Bohemia CRM na
+          Microsoft Power Apps, najdete je v <a href="/microsoft/navody/">sekci pro stávající zákazníky</a>.
+        </p>
+        <div class="hero__akce">
+          <a href="/" class="btn btn-primary btn-lg">Na úvodní stránku</a>
+          <a href="/kontakt/" class="btn btn-secondary btn-lg">Kontakt</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    // Starý web (Google Sites) měl adresy s diakritikou. Co nepokrývá přesměrování v astro.config.mjs,
+    // pošleme aspoň do správné sekce.
+    (() => {
+      let cesta;
+      try { cesta = decodeURIComponent(location.pathname).normalize('NFC').toLowerCase(); } catch { return; }
+      const pravidla = [
+        [/^\/návody\//, '/microsoft/navody/'],
+        [/^\/crm\//, '/microsoft/'],
+        [/^\/proc/, '/microsoft/'],
+        [/^\/(služby|blog|novinky)\//, '/'],
+      ];
+      const cil = pravidla.find(([vzor]) => vzor.test(cesta))?.[1];
+      if (cil) location.replace(cil);
+    })();
+  </script>
+</Base>

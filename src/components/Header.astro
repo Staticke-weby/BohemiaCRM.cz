@@ -1,0 +1,332 @@
+---
+/**
+ * Hlavička podle šablony Payday (MIT): pevná nahoře, nad tmavým hero průhledná,
+ * při scrollu dolů se schová a při scrollu nahoru vrátí. Mobilní menu přes celou obrazovku.
+ * Navíc oproti Payday: rozbalovací „Služby" a „Průvodce CRM" (nativní <details>).
+ */
+import { sipka } from '../lib/komponenty.mjs';
+
+interface Props {
+  /** Stránka začíná tmavým hero → hlavička je do prvního scrollu průhledná. */
+  overlay?: boolean;
+}
+const { overlay = false } = Astro.props;
+
+// Hlavní nabídka = Twenty. Bohemia CRM na Microsoft Power Apps je jen pro stávající zákazníky
+// (rozhodnutí 2026-12-07) — v menu nenápadně vpravo jako „Microsoft“, ne v rozbalovací nabídce služeb.
+const reseni = [
+  { href: '/implementace/', nazev: 'Implementace CRM', popis: 'CRM podle vašich procesů, na platformě Twenty' },
+  { href: '/ai-v-crm/', nazev: 'AI v CRM', popis: 'AI pomáhá s rutinou, vy rozhodujete' },
+  { href: '/migrace-dat/', nazev: 'Převod dat', popis: 'Z Excelu, jiného CRM i z Power Apps' },
+  { href: '/napojeni/', nazev: 'Napojení a automatizace', popis: 'Fakturace, e-mail, ARES, AI asistenti' },
+  { href: '/podpora/', nazev: 'Správa a podpora', popis: 'Vyhrazený server, nové verze, SLA balíčky' },
+];
+// Hotová řešení nad Twenty — podrobně na sesterském twentycrm.cz
+const hotova = [
+  { href: 'https://www.twentycrm.cz/pro-obchodni-tymy/', nazev: 'Twenty Sales', popis: 'Hotové CRM pro řízení obchodu' },
+  { href: 'https://www.twentycrm.cz/pro-servisni-firmy/', nazev: 'Twenty Servis', popis: 'Hotové CRM pro montáže a servis u zákazníka' },
+];
+// Průvodce CRM — obecné otázky před výběrem a zavedením CRM (rozhodnutí 2026-12-07: obsah pro vyhledávání)
+const pruvodce = [
+  { href: '/co-je-crm/', nazev: 'Co je CRM', popis: 'K čemu slouží a kdy ho firma potřebuje' },
+  { href: '/jak-vybrat-crm/', nazev: 'Jak vybrat CRM', popis: 'Kritéria, otázky pro dodavatele' },
+  { href: '/kolik-stoji-crm/', nazev: 'Kolik stojí CRM', popis: 'Z čeho se cena skládá a jak ji spočítat' },
+  { href: '/jak-pracujeme/', nazev: 'Zavedení CRM', popis: 'Krok za krokem, aby ho lidé používali' },
+  { href: '/agentni-crm/', nazev: 'Agentní CRM', popis: 'Budoucnost CRM — AI pomáhá, vy rozhodujete' },
+  { href: '/slovnik-crm/', nazev: 'Slovník CRM', popis: 'Pojmy od leadu po AI agenta' },
+  { href: '/caste-otazky/', nazev: 'Časté otázky', popis: 'Cena, data, AI, spolupráce' },
+];
+const odkazy = [
+  { href: '/cenik/', nazev: 'Ceník' },
+  { href: '/o-nas/', nazev: 'O nás' },
+];
+const microsoft = { href: '/microsoft/', nazev: 'Microsoft', titulek: 'Pro stávající zákazníky Bohemia CRM na Microsoft Power Apps' };
+const cesta = Astro.url.pathname;
+const aktivni = (href: string) => href !== '/' && cesta.startsWith(href);
+---
+
+<header class="hlavicka" data-hlavicka data-overlay={overlay ? '' : undefined}>
+  <div class="hlavicka__lista">
+    <div class="hlavicka__radek">
+      <a href="/" class="hlavicka__logo" aria-label="Bohemia CRM — úvodní stránka">
+        <img src="/brand/logo.png" alt="Bohemia CRM" width="1197" height="266" class="logo-tmave" />
+        <img src="/brand/logo-svetle.png" alt="" width="1197" height="266" class="logo-svetle" aria-hidden="true" />
+      </a>
+
+      <nav class="hlavicka__nav" aria-label="Hlavní">
+        <ul>
+          <li>
+            <details class="rozbal" data-zavirat>
+              <summary class="nav-odkaz">Služby <span aria-hidden="true" class="sipka-dolu"></span></summary>
+              <div class="rozbal__panel">
+                {
+                  hotova.map((r, i) => (
+                    <a href={r.href} class:list={['rozbal__polozka', 'rozbal__polozka--hotove', { 'rozbal__polozka--prvni': i === hotova.length - 1 }]} rel="noopener" target="_blank">
+                      <span class="rozbal__nazev">{r.nazev} <span aria-hidden="true">↗</span></span>
+                      <span class="rozbal__popis">{r.popis}</span>
+                    </a>
+                  ))
+                }
+                {
+                  reseni.map((r) => (
+                    <a href={r.href} class="rozbal__polozka">
+                      <span class="rozbal__nazev">{r.nazev}</span>
+                      <span class="rozbal__popis">{r.popis}</span>
+                    </a>
+                  ))
+                }
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="rozbal" data-zavirat>
+              <summary class="nav-odkaz">Průvodce CRM <span aria-hidden="true" class="sipka-dolu"></span></summary>
+              <div class="rozbal__panel">
+                {
+                  pruvodce.map((r) => (
+                    <a href={r.href} class="rozbal__polozka">
+                      <span class="rozbal__nazev">{r.nazev}</span>
+                      <span class="rozbal__popis">{r.popis}</span>
+                    </a>
+                  ))
+                }
+                <a href="/pruvodce-crm/" class="rozbal__polozka rozbal__polozka--dalsi">
+                  <span class="rozbal__nazev">Celý průvodce →</span>
+                  <span class="rozbal__popis">Všechno o výběru a zavedení CRM na jednom místě</span>
+                </a>
+              </div>
+            </details>
+          </li>
+          {
+            odkazy.map((o) => (
+              <li>
+                <a href={o.href} class="nav-odkaz" aria-current={aktivni(o.href) ? 'page' : undefined}>
+                  {o.nazev}
+                </a>
+              </li>
+            ))
+          }
+          <li class="nav-oddelovac" aria-hidden="true"></li>
+          <li>
+            <a href={microsoft.href} class="nav-odkaz nav-odkaz--tichy" title={microsoft.titulek} aria-current={aktivni(microsoft.href) ? 'page' : undefined}>
+              {microsoft.nazev}
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="hlavicka__vpravo">
+        <a href="/kontakt/" class="btn btn-primary btn-sipka btn-maly hlavicka__cta">
+          Kontaktujte nás<span class="btn-sipka__ikona" set:html={sipka} />
+        </a>
+        <button type="button" class="hlavicka__prepinac" aria-expanded="false" aria-controls="mobilni-menu" aria-label="Otevřít menu" data-prepinac>
+          <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobilni-menu" class="mobil" inert data-mobil>
+    <nav class="kontejner mobil__vnitrek" aria-label="Mobilní">
+      <p class="stitek">Služby</p>
+      <ul class="mobil__seznam">
+        {hotova.map((r) => <li><a href={r.href} class="mobil__dalsi" rel="noopener" target="_blank">{r.nazev} ↗</a></li>)}
+        {reseni.map((r) => <li><a href={r.href} data-odkaz-menu>{r.nazev}</a></li>)}
+      </ul>
+      <p class="stitek">Průvodce CRM</p>
+      <ul class="mobil__seznam">
+        {pruvodce.map((r) => <li><a href={r.href} data-odkaz-menu>{r.nazev}</a></li>)}
+      </ul>
+      <ul class="mobil__seznam mobil__seznam--velke">
+        {odkazy.map((o) => <li><a href={o.href} data-odkaz-menu>{o.nazev}</a></li>)}
+        <li><a href="/kontakt/" data-odkaz-menu>Kontakt</a></li>
+      </ul>
+      <p class="mobil__microsoft">
+        <a href={microsoft.href} data-odkaz-menu>{microsoft.titulek} →</a>
+      </p>
+      <div class="mobil__cta">
+        <a href="/kontakt/" class="btn btn-primary btn-sipka btn-lg">
+          Kontaktujte nás<span class="btn-sipka__ikona" set:html={sipka} />
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .hlavicka {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    transition: transform 0.45s var(--bc-ease);
+  }
+  .hlavicka[data-skryta] { transform: translateY(-110%); }
+  .hlavicka__lista {
+    position: relative;
+    z-index: 20;
+    background: var(--bc-page);
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+  }
+  .hlavicka__radek {
+    width: 100%;
+    max-width: calc(84rem + var(--bc-gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--bc-gutter);
+    height: var(--bc-header-h);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .hlavicka__logo { display: flex; flex-shrink: 0; }
+  .hlavicka__logo img { height: 1.6rem; width: auto; display: block; }
+  .hlavicka__logo .logo-svetle { display: none; }
+
+  .hlavicka__nav { display: none; margin-inline: auto; }
+  .hlavicka__nav ul { display: flex; align-items: center; gap: 0.15rem; }
+  .nav-odkaz {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    color: var(--bc-ink-2);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s, background-color 0.2s;
+  }
+  .nav-odkaz:hover, .nav-odkaz[aria-current='page'], .rozbal[open] > .nav-odkaz { color: var(--bc-ink); background: var(--bc-wash); }
+
+  .nav-oddelovac { width: 1px; height: 1.1rem; background: currentColor; opacity: 0.2; margin-inline: 0.4rem; }
+  .nav-odkaz--tichy { font-size: 0.8125rem; color: var(--bc-muted); }
+  .mobil__microsoft { margin: 0 0 1.5rem; font-size: 0.9375rem; }
+  .mobil__microsoft a { color: var(--bc-muted); }
+  .hlavicka__vpravo { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; }
+  .hlavicka__cta { display: none; }
+
+  /* Nad tmavým hero: průhledná se světlým textem, dokud se nescrolluje. */
+  [data-overlay]:not([data-scrolled], [data-mobil-otevreno]) .hlavicka__lista { background: transparent; color: #fff; }
+  [data-overlay]:not([data-scrolled], [data-mobil-otevreno]) .hlavicka__logo .logo-tmave { display: none; }
+  [data-overlay]:not([data-scrolled], [data-mobil-otevreno]) .hlavicka__logo .logo-svetle { display: block; }
+  [data-overlay]:not([data-scrolled], [data-mobil-otevreno]) .nav-odkaz { color: rgb(255 255 255 / 0.82); }
+  [data-overlay]:not([data-scrolled], [data-mobil-otevreno]) .nav-odkaz:hover,
+  [data-overlay]:not([data-scrolled], [data-mobil-otevreno]) .nav-odkaz[aria-current='page'],
+  [data-overlay]:not([data-scrolled], [data-mobil-otevreno]) .rozbal[open] > .nav-odkaz { color: #fff; background: rgb(255 255 255 / 0.12); }
+  [data-overlay]:not([data-scrolled], [data-mobil-otevreno]) .hlavicka__cta { background: #fff; color: var(--bc-ink); }
+  [data-overlay]:not([data-scrolled], [data-mobil-otevreno]) .hlavicka__cta :global(.btn-sipka__ikona) { background: var(--bc-ink); color: #fff; }
+  [data-overlay]:not([data-scrolled], [data-mobil-otevreno]) .hamburger span { background: #fff; }
+  [data-scrolled] .hlavicka__lista { box-shadow: 0 1px 0 var(--bc-line); }
+
+  /* Rozbalovací Řešení */
+  .rozbal { position: relative; }
+  .rozbal > summary { list-style: none; cursor: pointer; }
+  .rozbal > summary::-webkit-details-marker { display: none; }
+  .sipka-dolu { width: 0.4rem; height: 0.4rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s; }
+  .rozbal[open] .sipka-dolu { transform: translateY(1px) rotate(225deg); }
+  .rozbal__panel {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 0.6rem);
+    width: 21rem;
+    background: var(--bc-page);
+    color: var(--bc-ink);
+    border: 1px solid var(--bc-line);
+    border-radius: 1rem;
+    box-shadow: 0 24px 50px -24px rgb(2 2 30 / 0.3);
+    padding: 0.4rem;
+  }
+  .rozbal__polozka { display: block; padding: 0.75rem 0.9rem; border-radius: 0.7rem; text-decoration: none; }
+  .rozbal__polozka:hover { background: var(--bc-wash); }
+  .rozbal__nazev { display: block; font-weight: 500; color: var(--bc-ink); letter-spacing: -0.01em; }
+  .rozbal__popis { display: block; font-size: 0.8125rem; color: var(--bc-muted); margin-top: 0.1rem; }
+  .rozbal__polozka--dalsi { border-top: 1px solid var(--bc-line); margin-top: 0.3rem; border-radius: 0 0 0.7rem 0.7rem; }
+  .rozbal__polozka--dalsi .rozbal__nazev { color: var(--bc-accent); }
+  .rozbal__polozka--prvni { border-bottom: 1px solid var(--bc-line); margin-bottom: 0.3rem; border-radius: 0.7rem 0.7rem 0 0; }
+  .rozbal__polozka--hotove .rozbal__nazev { color: var(--bc-accent); }
+
+  /* Mobilní menu */
+  .hlavicka__prepinac { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -0.5rem; border-radius: 999px; }
+  .hamburger { display: grid; gap: 5px; width: 20px; }
+  .hamburger span { height: 1.5px; background: var(--bc-ink); border-radius: 2px; transition: transform 0.25s var(--bc-ease), opacity 0.2s; }
+  [data-mobil-otevreno] .hamburger span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  [data-mobil-otevreno] .hamburger span:nth-child(2) { opacity: 0; }
+  [data-mobil-otevreno] .hamburger span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+  .mobil {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--bc-page);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  [data-mobil-otevreno] .mobil { opacity: 1; pointer-events: auto; }
+  .mobil__vnitrek { display: flex; flex-direction: column; min-height: 100%; padding-top: calc(var(--bc-header-h) + 1.5rem); padding-bottom: 2rem; }
+  .mobil__seznam { display: grid; gap: 0.15rem; margin-bottom: 1.75rem; }
+  .mobil__seznam a { display: block; padding: 0.4rem 0; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--bc-ink); text-decoration: none; }
+  .mobil__seznam--velke a { font-size: 1.875rem; letter-spacing: -0.04em; padding: 0.5rem 0; }
+  .mobil__seznam a.mobil__dalsi { color: var(--bc-accent); }
+  .mobil__cta { margin-top: auto; padding-top: 1.5rem; }
+  .mobil__cta .btn { width: 100%; justify-content: space-between; }
+
+  @media (min-width: 40rem) {
+    .hlavicka__cta { display: inline-flex; }
+  }
+  @media (min-width: 75rem) {
+    .hlavicka__nav { display: block; }
+    .hlavicka__prepinac, .mobil { display: none; }
+  }
+</style>
+
+<script>
+  const hlavicka = document.querySelector<HTMLElement>('[data-hlavicka]');
+  if (hlavicka) {
+    const prepinac = hlavicka.querySelector<HTMLButtonElement>('[data-prepinac]');
+    const mobil = hlavicka.querySelector<HTMLElement>('[data-mobil]');
+    const rozbaly = hlavicka.querySelectorAll<HTMLDetailsElement>('details[data-zavirat]');
+
+    const nastavMobil = (otevrit: boolean) => {
+      hlavicka.toggleAttribute('data-mobil-otevreno', otevrit);
+      if (mobil) mobil.inert = !otevrit;
+      prepinac?.setAttribute('aria-expanded', String(otevrit));
+      prepinac?.setAttribute('aria-label', otevrit ? 'Zavřít menu' : 'Otevřít menu');
+      document.documentElement.style.overflow = otevrit ? 'hidden' : '';
+    };
+    prepinac?.addEventListener('click', () => nastavMobil(!hlavicka.hasAttribute('data-mobil-otevreno')));
+    hlavicka.querySelectorAll('[data-odkaz-menu]').forEach((a) => a.addEventListener('click', () => nastavMobil(false)));
+    window.matchMedia('(min-width: 75rem)').addEventListener('change', (e) => e.matches && nastavMobil(false));
+
+    document.addEventListener('click', (e) => {
+      rozbaly.forEach((d) => {
+        if (d.open && !d.contains(e.target as Node)) d.open = false;
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      rozbaly.forEach((d) => (d.open = false));
+      if (hlavicka.hasAttribute('data-mobil-otevreno')) {
+        nastavMobil(false);
+        prepinac?.focus();
+      }
+    });
+
+    // Schovat při scrollu dolů, vrátit při scrollu nahoru. Nikdy u horního okraje ani s otevřeným menu.
+    let posledniY = window.scrollY;
+    const priScrollu = () => {
+      const y = window.scrollY;
+      const zaneprazdnena =
+        hlavicka.hasAttribute('data-mobil-otevreno') ||
+        hlavicka.contains(document.activeElement) ||
+        [...rozbaly].some((d) => d.open);
+      hlavicka.toggleAttribute('data-scrolled', y > 8);
+      if (y < 120 || zaneprazdnena) hlavicka.removeAttribute('data-skryta');
+      else if (Math.abs(y - posledniY) > 6) hlavicka.toggleAttribute('data-skryta', y > posledniY);
+      posledniY = y;
+    };
+    priScrollu();
+    window.addEventListener('scroll', priScrollu, { passive: true });
+    hlavicka.addEventListener('focusin', () => hlavicka.removeAttribute('data-skryta'));
+  }
+</script>
