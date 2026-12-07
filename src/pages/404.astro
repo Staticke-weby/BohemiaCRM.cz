@@ -1,5 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+
+// Rozcestník pro ztracené návštěvníky — nejčastější cíle webu, bez vazby na datum přestavby.
+const rozcestnik = [
+  { href: '/implementace/', nazev: 'Implementace CRM', popis: 'Jak vám CRM na Twenty navrhneme a nasadíme.' },
+  { href: '/cenik/', nazev: 'Ceník', popis: 'Kolik stojí nasazení a provoz, předem a písemně.' },
+  { href: '/ai-v-crm/', nazev: 'AI v CRM', popis: 'S čím AI v CRM pomáhá. Vy rozhodujete.' },
+  { href: '/pruvodce-crm/', nazev: 'Průvodce CRM', popis: 'Co je CRM, jak ho vybrat a kolik stojí.' },
+  { href: '/microsoft/navody/', nazev: 'Návody k Bohemia CRM', popis: 'Pro stávající zákazníky na Microsoft Power Apps.' },
+  { href: '/kontakt/', nazev: 'Kontakt', popis: 'Zavolejte nebo napište, odpovídá člověk.' },
+];
 ---
 
 <Base title="Stránka nenalezena | Bohemia CRM" description="Hledaná stránka neexistuje." noindex overlay>
@@ -9,8 +19,8 @@ import Base from '../layouts/Base.astro';
         <p class="stitek">Chyba 404</p>
         <h1>Stránka nenalezena</h1>
         <p class="hero__perex">
-          Hledaná stránka neexistuje. Web jsme v prosinci 2026 přestavěli — pokud hledáte návody k Bohemia CRM na
-          Microsoft Power Apps, najdete je v <a href="/microsoft/navody/">sekci pro stávající zákazníky</a>.
+          Tahle adresa na webu není. Odkaz je možná zastaralý nebo je v něm překlep. Zkuste některou ze stránek níže,
+          nebo nám napište — rádi poradíme.
         </p>
         <div class="hero__akce">
           <a href="/" class="btn btn-primary btn-lg">Na úvodní stránku</a>
@@ -19,6 +29,29 @@ import Base from '../layouts/Base.astro';
       </div>
     </div>
   </section>
+  <section class="kontejner chyba-rozcestnik">
+    <h2>Kam dál</h2>
+    <div class="karty-blok">
+      <div class="mrizka mrizka--3">
+        {
+          rozcestnik.map((r) => (
+            <a href={r.href} class="karta chyba-rozcestnik__karta">
+              <h3>{r.nazev} →</h3>
+              <p>{r.popis}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <style>
+    .chyba-rozcestnik { padding-block: clamp(3rem, 2rem + 4vw, 5rem); }
+    .chyba-rozcestnik h2 { font-size: var(--bc-display-md); margin: 0; }
+    .chyba-rozcestnik__karta { display: block; text-decoration: none; color: inherit; transition: background 0.2s; }
+    .chyba-rozcestnik__karta:hover { background: var(--bc-accent-soft); }
+    .chyba-rozcestnik__karta h3 { color: var(--bc-accent); margin: 0 0 0.4rem; }
+    .chyba-rozcestnik__karta p { margin: 0; }
+  </style>
   <script is:inline>
     // Starý web (Google Sites) měl adresy s diakritikou. Co nepokrývá přesměrování v astro.config.mjs,
     // pošleme aspoň do správné sekce.
