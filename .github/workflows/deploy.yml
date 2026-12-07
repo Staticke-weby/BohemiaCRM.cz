@@ -25,10 +25,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      # ZATÍM NÁHLED (noindex) v podsložce github.io/BohemiaCRM.cz/.
-      # Po přepnutí domény www.bohemiacrm.cz na GitHub Pages nahradit oba kroky jediným: npm run build
-      - run: npm run build:staging
-      - run: node scripts/docasna-adresa.mjs /BohemiaCRM.cz
+      # Ostrý web na www.bohemiacrm.cz (vlastní doména nastavená v GitHub Pages, DNS Cloudflare).
+      - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

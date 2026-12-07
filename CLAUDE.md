@@ -59,6 +59,6 @@ Nahrazuje starý web na Google Sites (do 2026-12). Technicky i vzhledem vycház�
 
 ## Nasazení
 
-GitHub Pages přes `.github/workflows/deploy.yml` při pushi do `main`. **Zatím náhled** (noindex)
-v podsložce github.io (`build:staging` + `scripts/docasna-adresa.mjs /BohemiaCRM.cz`). Po přepnutí
-domény (GitHub Pages custom domain `www.bohemiacrm.cz`, DNS Cloudflare) workflow změnit na `npm run build`.
+GitHub Pages přes `.github/workflows/deploy.yml` při pushi do `main` (repozitář `Staticke-weby/BohemiaCRM.cz`).
+Ostrý web na vlastní doméně **www.bohemiacrm.cz** (nastaveno v GitHub Pages, DNS Cloudflare) — workflow
+spouští `npm run build`. Náhled bez indexování jde lokálně: `npm run build:staging`.
